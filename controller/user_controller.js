@@ -1,6 +1,6 @@
 let user_model = require("../model/user_model.js")
 
-
+let userPostModel = require("../model/twitter_post_model.js")
 
 
 
@@ -193,5 +193,79 @@ async function handleUpdatePassword(req, res) {
 
 
 
+// here we started for do ----post
 
-module.exports = { handleGetAllTwit, handleGetCreated ,handleLoginCheck ,handleLogout,handleUpdatePassword}
+
+
+async function handleTwitterPost(req,res){
+
+   try {
+     let {tittle,description}  = req.body
+
+    let UserPost = userPostModel.create({tittle,description})
+
+    if(!UserPost){
+        res.status(401).json({
+            message:"unable to create Post",
+            status:false
+        })
+
+    }
+    res.status(200).json({
+        message:"your Post is ready to show",
+        status:true
+    })
+
+
+
+
+   } catch (error) {
+
+    res.json(error)
+
+    
+   }
+
+}
+
+async function handleDeletePost(req,res){
+    
+    try {
+        let {_id} = req.params
+
+    let exitPost = userPostModel.findByIdAndDelete({_id})
+
+    if(!exitPost){
+        res.status(404).json({
+            message:"Post is not Present yet",
+            status:false
+
+        })
+    }
+
+    res.status(200).json({
+        status:true,
+        message:"post deleted successfully"
+
+    })
+
+
+
+
+    } catch (error) {
+        
+        res.status(200).json({
+           error 
+        })
+        process.exit(1)
+
+    }
+
+}
+
+
+
+
+
+
+module.exports = { handleGetAllTwit, handleGetCreated ,handleLoginCheck ,handleLogout,handleUpdatePassword ,handleTwitterPost,handleDeletePost}
