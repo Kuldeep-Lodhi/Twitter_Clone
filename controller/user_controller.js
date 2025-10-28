@@ -6,6 +6,30 @@ let user_model = require("../model/user_model.js")
 
 async function handleGetAllTwit(req, res) {
 
+   try {
+
+     let allTwit = user_model.find({})
+
+    if(!allTwit || allTwit.length == 0){
+         res.status(500).json({
+            message:"no twit aviable",
+            status:false
+        })
+    }
+    
+    res.status(200).json({
+        message:"all twit are presented",
+        status:true,
+        allTwit
+        })
+
+
+
+
+    
+   } catch (error) {
+    
+   }
 
 
 }
