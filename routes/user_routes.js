@@ -1,5 +1,5 @@
 let express = require("express")
-let {handleGetAllTwit,handleGetCreated,handleLoginCheck,handleLogout,handleUpdatePassword,handleTwitterPost,handleDeletePost}  = require("../controller/user_controller.js")
+let {handleGetAllTwit,handleGetCreated,handleLoginCheck,handleLogout,handleUpdatePassword,handleTwitterPost,handleDeletePost,handleEditPost}  = require("../controller/user_controller.js")
 
 let routes = express.Router()
 
@@ -24,7 +24,10 @@ routes.put('/visitor/update',handleUpdatePassword)
 
 routes.post("/postTwit/post",handleTwitterPost)
 
-routes.post("/postTwit/delete/:_id",handleDeletePost)
+routes.delete("/postTwit/delete/:_id",handleDeletePost)
+
+routes.put("/postTwit/edit",handleEditPost)
+
 
 
 
