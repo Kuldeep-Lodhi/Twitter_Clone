@@ -1,5 +1,11 @@
 let express = require("express")
-let {handleGetAllTwit,handleGetCreated,handleLoginCheck,handleLogout,handleUpdatePassword,handleTwitterPost,handleDeletePost,handleEditPost}  = require("../controller/user_controller.js")
+let {handleGetAllTwit,handleGetCreated,handleLoginCheck,handleLogout,handleUpdatePassword}  = require("../controller/user_controller.js")
+
+
+let {handleTwitterPost,handleDeletePost,handleEditPost}  = require("../controller/user_Post_controller.js")
+
+let upload = require("../middleware/Multer_file.js")
+
 
 let routes = express.Router()
 
@@ -22,11 +28,11 @@ routes.put('/visitor/update',handleUpdatePassword)
 // here these are those who want to do twit
 
 
-routes.post("/postTwit/post",handleTwitterPost)
+routes.post("/postTwit/post",upload.single("image"),handleTwitterPost)
 
 routes.delete("/postTwit/delete/:_id",handleDeletePost)
 
-routes.put("/postTwit/edit",handleEditPost)
+routes.put("/postTwit/edit/:_id",upload.single("image"),handleEditPost)
 
 
 

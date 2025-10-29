@@ -11,8 +11,12 @@ let userPostSchema = new mongoose.Schema({
         type:String,
         required:true,
         trim:true
+    },
+    image:{
+        type:String,
+        required:true
     }
-})
+},{timestamps:true})
 
 
 let userPostModel = mongoose.model("userpost",userPostSchema)
